@@ -37,9 +37,6 @@ def rel(from_path, to_path):
     return ('../' * depth or './') + to_path.lstrip('/')
 
 
-# Black Friday 2026 landing (Inbox.lv). It has LV, EN and RU versions; LT and ET visitors get the English one.
-BLACK_FRIDAY = {'lv': '/black-friday-lv/', 'en': '/black-friday-lv/en/', 'ru': '/black-friday-lv/ru/', 'lt': '/black-friday-lv/en/', 'et': '/black-friday-lv/en/'}
-BF_UTM = 'utm_source=why.inbokss.com&utm_medium=referral&utm_campaign=black_friday_2026&utm_content={lang}_{place}'
 UTM = 'utm_source=why.inbokss.com&utm_medium=header'
 # Toolbar links; the rest sit in the More menu, in www.inbox.lv order (name, icon, url).
 SERVICES = [('E-mail', 'mail', '//login.inbox.lv/login?redirect_url=https%3A%2F%2Femail.inbox.lv%2Fmailbox'),
@@ -54,11 +51,10 @@ PREMIUM = 'https://billing.inbox.lv/premium/mail?' + UTM
 HELP = 'https://help.inbox.lv/?language={lang}'  # help.inbox.lv remembers the last language, so always pass it
 GLOBE = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/></svg>'
 CHEVRON = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
-BALLOT = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
 
 
 def site_header(lang, page, here):
-    """inbox.lv-style toolbar: logo, services, More menu, vote button, language picker."""
+    """inbox.lv-style toolbar: logo, services, vote link, More menu, language picker."""
     t, h = I18N[lang], I18N[lang]['header']
     fill = lambda url: url.format(lang=lang if lang != 'et' else 'ee', eu=lang if lang in ('lv', 'ru') else 'en')
     links = ''.join(f'<a class="ix-link" href="{e(fill(u))}">{n}</a>' for n, _, u in SERVICES)
@@ -74,7 +70,7 @@ def site_header(lang, page, here):
     cur = ' aria-current="page"'
     return f'''<header class="ix-header">
 <a class="ix-logo" href="{rel(here, path_for(lang, 'root'))}"><img src="{rel(here, '/assets/img/inbox-lv-logo.svg')}" alt="Inbox.lv" width="150" height="27"></a>
-<nav class="ix-nav" aria-label="{e(h["menu"])}"><a class="ix-link home" href="https://www.inbox.lv/?{UTM}">{e(h["home"])}</a>{links}<a class="ix-link hot" href="{themes}"{cur if page == 'themes' else ''}>{BALLOT}{e(h["vote"])}<span class="ix-badge">{e(h["new"])}</span></a><a class="ix-link hot" href="{rel(here, BLACK_FRIDAY[lang])}?{BF_UTM.format(lang=lang, place="why_menu")}">{e(h["blackFriday"])}<span class="ix-badge">-30%</span></a>
+<nav class="ix-nav" aria-label="{e(h["menu"])}"><a class="ix-link home" href="https://www.inbox.lv/?{UTM}">{e(h["home"])}</a>{links}<a class="ix-link" href="{themes}"{cur if page == 'themes' else ''}>{e(h["vote"])}</a>
 <details class="ix-more"><summary>{e(h["more"])}{CHEVRON}</summary><div class="ix-menu ix-products"><div class="ix-grid">{more}</div><hr><a class="ix-premium" href="{PREMIUM}">{e(h["premium"])}</a></div></details></nav>
 <div class="ix-right"><details class="ix-lang"><summary aria-label="{e(t["languageNav"])}: {e(t["name"])}">{GLOBE}<span class="ix-name">{e(t["name"])}</span></summary><nav class="ix-menu" aria-label="{e(t["languageNav"])}">{langs}</nav</details></div>
 </header>
@@ -127,10 +123,8 @@ def organization():
 def root_page(lang):
     t, r = I18N[lang], I18N[lang]['root']
     here = path_for(lang, 'root')
-    themes = rel(here, path_for(lang, 'themes'))
     signup = SIGNUP.format(lang=SIGNUP_LANG.get(lang, lang))
     a = lambda p: rel(here, '/assets/' + p)
-    ballot = BALLOT
     features = ''.join(
         f'<li class="feature"><img src="{a(f"img/features/feature-icon-{i}.png")}" alt="" width="120" height="120" loading="lazy" decoding="async">'
         f'<div><h3>{e(title)}</h3><p>{e(text)}' + (f' <a href="{e(HELP.format(lang=SIGNUP_LANG.get(lang, lang)))}">{e(more[0])}</a>' if more else '') + '</p></div></li>'
@@ -141,7 +135,6 @@ def root_page(lang):
         f'<figcaption><b>{e(name)}</b> \'{age}<small>{e(job)}</small></figcaption>'
         f'<blockquote><p>{e(quote)}</p></blockquote></figure></li>'
         for name, age, job, quote in r['reviews'])
-    swatches = ''.join(f'<i style="background:#{c}"></i>' for c in ['C2DCF2', 'E4A0B7', 'B4C09C', 'FEC98F', '334B60'])
     json_ld = {'@context': 'https://schema.org', '@graph': [
         organization(),
         {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Inbox.lv',
@@ -160,10 +153,6 @@ def root_page(lang):
     return head(lang, 'root', here, r, extra, json_ld) + f'''<body>
 <a class="skip" href="#main">{e(r["welcome"])}</a>
 {site_header(lang, 'root', here)}<main id="main">
-<div class="wrap promos">
-<section class="promo vote" aria-labelledby="vote-title"><h2 id="vote-title">{e(r["voteBanner"]["title"])}</h2><p>{e(r["voteBanner"]["text"])}</p><div class="swatches" aria-hidden="true">{swatches}</div><a class="btn btn-light" href="{themes}">{ballot}{e(r["voteBanner"]["button"])}</a></section>
-<section class="promo bf" aria-labelledby="bf-title"><div class="bf-copy"><span class="bf-tag">{e(r["bfCard"]["tag"])}</span><h2 id="bf-title">{e(r["bfCard"]["title"])}</h2><p>{e(r["bfCard"]["text"])}</p><a class="btn btn-red" href="{rel(here, BLACK_FRIDAY[lang])}?{BF_UTM.format(lang=lang, place="why_home_card")}">{e(r["bfCard"]["button"])}</a></div><img class="bf-img" src="{a("img/bf-goldfish.jpg")}" alt="" width="400" height="400" loading="lazy" decoding="async"></section>
-</div>
 <section class="hero"><img class="hero-photo" src="{a("img/hero-2026.webp")}" srcset="{a("img/hero-2026.webp")} 2000w, {a("img/hero-2026-3000.jpg")} 3000w, {a("img/hero-2026-4000.jpg")} 4000w" sizes="(max-width: 991px) 600px, (max-width: 1124px) 1125px, 100vw" alt="{e(r["heroAlt"])}" width="2000" height="836" fetchpriority="high"><div class="wrap hero-in">
 <div><h1><b>{e(r["heroBold"])}</b> {e(r["heroLight"])}</h1>
 <div class="hero-cta"><a class="btn btn-red" href="{signup}">{e(r["signUp"])}</a></div></div>
