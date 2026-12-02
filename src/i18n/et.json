@@ -62,20 +62,9 @@
         "Töötan taksojuhina, seega on mul tegelikult väga mugav telefonis meili kasutada. Olenemata sellest, kas olen teel, kalal või sõpradega puhkamas – olen alati käepärast!"
       ]
     ],
-    "voteBanner": {
-      "title": "Aita valida Inbox.lv uued teemad",
-      "text": "Vaata värviteemasid näidispostkastis ja hääleta oma lemmikute poolt. See võtab umbes minuti.",
-      "button": "Hääleta"
-    },
     "alsoAvailable": "Samuti saadaval",
     "googlePlay": "Inbox.lv Google Plays",
-    "appStore": "Inbox.lv App Store'is",
-    "bfCard": {
-      "tag": "Black Friday · 23.–30.11.",
-      "title": "-30% Inbox.lv Premium",
-      "text": "Lase oma kolmel soovil täide minna: turvaline reklaamideta e-post, kuni 1 TB ruumi failidele ja ahvatlev hind sooduskoodiga BF2026.",
-      "button": "Hangi soodustus"
-    }
+    "appStore": "Inbox.lv App Store'is"
   },
   "themes": {
     "title": "Hääleta Inbox.lv posti uute teemade poolt",
@@ -337,8 +326,6 @@
     "more": "Rohkem",
     "vote": "Hääleta",
     "premium": "Get Premium",
-    "menu": "Inbox.lv teenused",
-    "new": "Uus",
-    "blackFriday": "Black Friday"
+    "menu": "Inbox.lv teenused"
   }
 }
