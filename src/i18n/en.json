@@ -62,20 +62,9 @@
         "I work as a taxi driver, so it's actually very convenient for me to use e-mail on my phone. Whether I'm on the road, fishing or relaxing with friends - I'm always reachable!"
       ]
     ],
-    "voteBanner": {
-      "title": "Help choose the new Inbox.lv themes",
-      "text": "Preview the colour themes in a demo mailbox and vote for your favourites. It takes about a minute.",
-      "button": "Vote"
-    },
     "alsoAvailable": "Also available",
     "googlePlay": "Inbox.lv on Google Play",
-    "appStore": "Inbox.lv on the App Store",
-    "bfCard": {
-      "tag": "Black Friday · 23–30 Nov",
-      "title": "-30% Inbox.lv Premium",
-      "text": "Get your three wishes granted: secure ad-free email, up to 1 TB of space for your files, and an irresistible price with promo code BF2026.",
-      "button": "Get the discount"
-    }
+    "appStore": "Inbox.lv on the App Store"
   },
   "themes": {
     "title": "Vote for the new Inbox.lv mail themes",
@@ -276,8 +265,6 @@
     "more": "More",
     "vote": "Vote",
     "premium": "Get Premium",
-    "menu": "Inbox.lv services",
-    "new": "New",
-    "blackFriday": "Black Friday"
+    "menu": "Inbox.lv services"
   }
 }

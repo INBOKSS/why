@@ -62,20 +62,9 @@
         "Dirbu taksi vairuotoju, todėl man labai patogu naudotis el. paštu telefone. Nesvarbu, ar keliauju, ar žvejoju, ar ilsiuosi su draugais - visada esu pasiekiamas!"
       ]
     ],
-    "voteBanner": {
-      "title": "Padėkite išrinkti naujas Inbox.lv temas",
-      "text": "Peržiūrėkite spalvų temas pavyzdinėje pašto dėžutėje ir balsuokite už mėgstamiausias. Tai užtruks apie minutę.",
-      "button": "Balsuoti"
-    },
     "alsoAvailable": "Taip pat prieinama",
     "googlePlay": "Inbox.lv „Google Play“",
-    "appStore": "Inbox.lv „App Store“",
-    "bfCard": {
-      "tag": "Black Friday · lapkričio 23–30 d.",
-      "title": "-30% Inbox.lv Premium",
-      "text": "Tegul išsipildo jūsų trys norai: saugus el. paštas be reklamų, net iki 1 TB vietos failams ir viliojanti kaina su nuolaidos kodu BF2026.",
-      "button": "Gauti nuolaidą"
-    }
+    "appStore": "Inbox.lv „App Store“"
   },
   "themes": {
     "title": "Balsuokite už naujas Inbox.lv pašto temas",
@@ -335,8 +324,6 @@
     "more": "Daugiau",
     "vote": "Balsuoti",
     "premium": "Get Premium",
-    "menu": "Inbox.lv paslaugos",
-    "new": "Nauja",
-    "blackFriday": "Black Friday"
+    "menu": "Inbox.lv paslaugos"
   }
 }

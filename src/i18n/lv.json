@@ -62,20 +62,9 @@
         "Es strādāju par taksistu, tāpēc man reāli ļoti ērti izmantot e-pastu telefonā. Vienalga, vai esmu ceļā, makšķerēju vai atpūšos kopā ar draugiem - es vienmēr esmu sasniedzams!"
       ]
     ],
-    "voteBanner": {
-      "title": "Palīdziet izvēlēties jaunās Inbox.lv tēmas",
-      "text": "Apskatiet krāsu tēmas e-pasta paraugā un nobalsojiet par savām iecienītākajām. Tas aizņems tikai minūti.",
-      "button": "Balsot"
-    },
     "alsoAvailable": "Pieejams arī",
     "googlePlay": "Inbox.lv pakalpojumā Google Play",
-    "appStore": "Inbox.lv App Store veikalā",
-    "bfCard": {
-      "tag": "Black Friday · 23.–30.11.",
-      "title": "-30% Inbox.lv Premium",
-      "text": "Piepildiet savas trīs vēlēšanās: drošs e-pasts bez reklāmām, līdz pat 1 TB vietas failiem un vilinoša cena ar promo kodu BF2026.",
-      "button": "Iegūt atlaidi"
-    }
+    "appStore": "Inbox.lv App Store veikalā"
   },
   "themes": {
     "title": "Balsojiet par jaunajām Inbox.lv e-pasta tēmām",
@@ -336,8 +325,6 @@
     "more": "Vairāk",
     "vote": "Balsot",
     "premium": "Get Premium",
-    "menu": "Inbox.lv pakalpojumi",
-    "new": "Jauns",
-    "blackFriday": "Black Friday"
+    "menu": "Inbox.lv pakalpojumi"
   }
 }
